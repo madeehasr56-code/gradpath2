@@ -1,0 +1,389 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/gradpath.owl"
+         xmlns="http://example.org/gradpath.owl#">
+
+<owl:Ontology rdf:about="http://example.org/gradpath.owl"/>
+
+<owl:ObjectProperty rdf:about="#leadsTo">
+  <rdfs:domain rdf:resource="#Degree"/>
+  <rdfs:range rdf:resource="#StudyField"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#teaches">
+  <rdfs:domain rdf:resource="#University"/>
+  <rdfs:range rdf:resource="#StudyField"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#acceptsDegree">
+  <rdfs:domain rdf:resource="#University"/>
+  <rdfs:range rdf:resource="#Degree"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#locatedIn">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Opportunity"/>
+  <rdfs:range rdf:resource="#Country"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#offersLifestyle">
+  <rdfs:domain rdf:resource="#Country"/>
+  <rdfs:range rdf:resource="#LifestyleFeature"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#livingInfo">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Country"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#minCGPA">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Opportunity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#minPercent">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Scholarship"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#maxAge">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Scholarship"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#deadline">
+  <rdfs:domain rdf:resource="#Opportunity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tuition">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#University"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#note">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Opportunity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#link">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Opportunity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Degree">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StudyField">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Country">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LifestyleFeature">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Opportunity">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#University">
+  <rdfs:subClassOf rdf:resource="#Opportunity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Scholarship">
+  <rdfs:subClassOf rdf:resource="#Opportunity"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FullyFunded">
+  <rdfs:subClassOf rdf:resource="#Scholarship"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PartiallyFunded">
+  <rdfs:subClassOf rdf:resource="#Scholarship"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Artificial_Intelligence">
+  <rdf:type rdf:resource="#StudyField"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Data_Science">
+  <rdf:type rdf:resource="#StudyField"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Software_Engineering">
+  <rdf:type rdf:resource="#StudyField"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cyber_Security">
+  <rdf:type rdf:resource="#StudyField"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Robotics">
+  <rdf:type rdf:resource="#StudyField"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BS_Artificial_Intelligence">
+  <rdf:type rdf:resource="#Degree"/>
+  <leadsTo rdf:resource="#Artificial_Intelligence"/>
+  <leadsTo rdf:resource="#Data_Science"/>
+  <leadsTo rdf:resource="#Robotics"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BS_Computer_Science">
+  <rdf:type rdf:resource="#Degree"/>
+  <leadsTo rdf:resource="#Artificial_Intelligence"/>
+  <leadsTo rdf:resource="#Data_Science"/>
+  <leadsTo rdf:resource="#Software_Engineering"/>
+  <leadsTo rdf:resource="#Cyber_Security"/>
+  <leadsTo rdf:resource="#Robotics"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BS_Data_Science">
+  <rdf:type rdf:resource="#Degree"/>
+  <leadsTo rdf:resource="#Data_Science"/>
+  <leadsTo rdf:resource="#Artificial_Intelligence"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BS_Software_Engineering">
+  <rdf:type rdf:resource="#Degree"/>
+  <leadsTo rdf:resource="#Software_Engineering"/>
+  <leadsTo rdf:resource="#Data_Science"/>
+  <leadsTo rdf:resource="#Cyber_Security"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Safety">
+  <rdf:type rdf:resource="#LifestyleFeature"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Public_Transport">
+  <rdf:type rdf:resource="#LifestyleFeature"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Peaceful_Nature">
+  <rdf:type rdf:resource="#LifestyleFeature"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Germany">
+  <rdf:type rdf:resource="#Country"/>
+  <offersLifestyle rdf:resource="#Safety"/>
+  <offersLifestyle rdf:resource="#Public_Transport"/>
+  <offersLifestyle rdf:resource="#Peaceful_Nature"/>
+  <livingInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Visa funds: EUR 992/month (EUR 11,904/year).</livingInfo>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Warm_Climate">
+  <rdf:type rdf:resource="#LifestyleFeature"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Italy">
+  <rdf:type rdf:resource="#Country"/>
+  <offersLifestyle rdf:resource="#Public_Transport"/>
+  <offersLifestyle rdf:resource="#Warm_Climate"/>
+  <livingInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Visa funds: EUR 10,179.85/year (2026/27 and 2027/28).</livingInfo>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Low_Living_Cost">
+  <rdf:type rdf:resource="#LifestyleFeature"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Turkey">
+  <rdf:type rdf:resource="#Country"/>
+  <offersLifestyle rdf:resource="#Low_Living_Cost"/>
+  <offersLifestyle rdf:resource="#Public_Transport"/>
+  <offersLifestyle rdf:resource="#Warm_Climate"/>
+  <livingInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Visa funds: about USD 500/month (unofficial source).</livingInfo>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Malaysia">
+  <rdf:type rdf:resource="#Country"/>
+  <offersLifestyle rdf:resource="#Low_Living_Cost"/>
+  <offersLifestyle rdf:resource="#Warm_Climate"/>
+  <offersLifestyle rdf:resource="#Peaceful_Nature"/>
+  <livingInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Student Pass through the university. No living-funds figure found.</livingInfo>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TUM_MSc_Informatics">
+  <rdf:type rdf:resource="#University"/>
+  <locatedIn rdf:resource="#Germany"/>
+  <teaches rdf:resource="#Artificial_Intelligence"/>
+  <teaches rdf:resource="#Data_Science"/>
+  <teaches rdf:resource="#Software_Engineering"/>
+  <acceptsDegree rdf:resource="#BS_Computer_Science"/>
+  <minCGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</minCGPA>
+  <deadline rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2027-05-31</deadline>
+  <tuition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Non-EU fee: EUR 4,600 or 6,800 per semester from winter 2027/28; check which applies</tuition>
+  <note rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Degree must be equivalent to TUM's BSc Informatics. Aptitude assessment.</note>
+  <link rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.tum.de/en/studies/degree-programs/detail/informatics-master-of-science-msc</link>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Passau_MSc_AI_Engineering">
+  <rdf:type rdf:resource="#University"/>
+  <locatedIn rdf:resource="#Germany"/>
+  <teaches rdf:resource="#Artificial_Intelligence"/>
+  <teaches rdf:resource="#Data_Science"/>
+  <acceptsDegree rdf:resource="#BS_Artificial_Intelligence"/>
+  <acceptsDegree rdf:resource="#BS_Computer_Science"/>
+  <acceptsDegree rdf:resource="#BS_Data_Science"/>
+  <minCGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</minCGPA>
+  <deadline rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2027-05-31</deadline>
+  <tuition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">No tuition; semester fee applies</tuition>
+  <note rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deadline from a third-party site.</note>
+  <link rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.uni-passau.de/en/msc-ai-eng</link>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bologna_MSc_Artificial_Intelligence">
+  <rdf:type rdf:resource="#University"/>
+  <locatedIn rdf:resource="#Italy"/>
+  <teaches rdf:resource="#Artificial_Intelligence"/>
+  <teaches rdf:resource="#Robotics"/>
+  <teaches rdf:resource="#Data_Science"/>
+  <acceptsDegree rdf:resource="#BS_Artificial_Intelligence"/>
+  <acceptsDegree rdf:resource="#BS_Computer_Science"/>
+  <acceptsDegree rdf:resource="#BS_Data_Science"/>
+  <minCGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</minCGPA>
+  <deadline rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2027-01-12</deadline>
+  <deadline rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2027-03-09</deadline>
+  <deadline rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2027-04-08</deadline>
+  <tuition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Depends on family income</tuition>
+  <note rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Three rounds; dates from a third-party site. Check the official call.</note>
+  <link rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://corsi.unibo.it/2cycle/artificial-intelligence</link>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pisa_MSc_Computer_Science">
+  <rdf:type rdf:resource="#University"/>
+  <locatedIn rdf:resource="#Italy"/>
+  <teaches rdf:resource="#Artificial_Intelligence"/>
+  <teaches rdf:resource="#Data_Science"/>
+  <teaches rdf:resource="#Software_Engineering"/>
+  <teaches rdf:resource="#Cyber_Security"/>
+  <acceptsDegree rdf:resource="#BS_Computer_Science"/>
+  <acceptsDegree rdf:resource="#BS_Software_Engineering"/>
+  <minCGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</minCGPA>
+  <deadline rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2027-02-01</deadline>
+  <tuition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Not found</tuition>
+  <note rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deadline for non-EU applicants, from a third-party site.</note>
+  <link rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.unipi.it</link>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#METU_MSc_Computer_Engineering">
+  <rdf:type rdf:resource="#University"/>
+  <locatedIn rdf:resource="#Turkey"/>
+  <teaches rdf:resource="#Artificial_Intelligence"/>
+  <teaches rdf:resource="#Data_Science"/>
+  <teaches rdf:resource="#Software_Engineering"/>
+  <teaches rdf:resource="#Cyber_Security"/>
+  <teaches rdf:resource="#Robotics"/>
+  <acceptsDegree rdf:resource="#BS_Computer_Science"/>
+  <acceptsDegree rdf:resource="#BS_Software_Engineering"/>
+  <acceptsDegree rdf:resource="#BS_Artificial_Intelligence"/>
+  <minCGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</minCGPA>
+  <tuition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">About USD 375 per semester (third-party; another listing says 750)</tuition>
+  <note rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2027 dates not found.</note>
+  <link rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://iso.metu.edu.tr</link>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ITU_MSc_Computer_Engineering">
+  <rdf:type rdf:resource="#University"/>
+  <locatedIn rdf:resource="#Turkey"/>
+  <teaches rdf:resource="#Artificial_Intelligence"/>
+  <teaches rdf:resource="#Data_Science"/>
+  <teaches rdf:resource="#Software_Engineering"/>
+  <teaches rdf:resource="#Cyber_Security"/>
+  <acceptsDegree rdf:resource="#BS_Computer_Science"/>
+  <acceptsDegree rdf:resource="#BS_Software_Engineering"/>
+  <acceptsDegree rdf:resource="#BS_Artificial_Intelligence"/>
+  <minCGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</minCGPA>
+  <tuition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TRY 33,300 per year (third-party)</tuition>
+  <note rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2027 dates not found. Last fall round: 24 Apr to 26 Jun 2026.</note>
+  <link rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.itu.edu.tr</link>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#UM_Master_of_AI">
+  <rdf:type rdf:resource="#University"/>
+  <locatedIn rdf:resource="#Malaysia"/>
+  <teaches rdf:resource="#Artificial_Intelligence"/>
+  <teaches rdf:resource="#Data_Science"/>
+  <teaches rdf:resource="#Robotics"/>
+  <acceptsDegree rdf:resource="#BS_Artificial_Intelligence"/>
+  <acceptsDegree rdf:resource="#BS_Computer_Science"/>
+  <acceptsDegree rdf:resource="#BS_Data_Science"/>
+  <acceptsDegree rdf:resource="#BS_Software_Engineering"/>
+  <minCGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</minCGPA>
+  <deadline rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2027-01-30</deadline>
+  <tuition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RM 48,100 whole programme</tuition>
+  <note rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deadline is for the March 2027 coursework intake.</note>
+  <link rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://study.um.edu.my/master-of-artificial-intelligence-coursework</link>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#UTM_AI_Master">
+  <rdf:type rdf:resource="#University"/>
+  <locatedIn rdf:resource="#Malaysia"/>
+  <teaches rdf:resource="#Artificial_Intelligence"/>
+  <teaches rdf:resource="#Data_Science"/>
+  <acceptsDegree rdf:resource="#BS_Artificial_Intelligence"/>
+  <acceptsDegree rdf:resource="#BS_Computer_Science"/>
+  <acceptsDegree rdf:resource="#BS_Data_Science"/>
+  <minCGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</minCGPA>
+  <tuition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RM 26,204 to 37,204 (third-party)</tuition>
+  <note rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2027 dates not found. Last round: 1 Apr to 31 Jul 2026.</note>
+  <link rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://admission.utm.my</link>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Turkiye_Burslari">
+  <rdf:type rdf:resource="#FullyFunded"/>
+  <locatedIn rdf:resource="#Turkey"/>
+  <minCGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</minCGPA>
+  <minPercent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75</minPercent>
+  <maxAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">29</maxAge>
+  <deadline rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2027-02-20</deadline>
+  <note rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Expected window 10 Jan to 20 Feb 2027; call not announced when checked. Under 30.</note>
+  <link rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.turkiyeburslari.gov.tr</link>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Malaysia_International_Scholarship">
+  <rdf:type rdf:resource="#FullyFunded"/>
+  <locatedIn rdf:resource="#Malaysia"/>
+  <minCGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</minCGPA>
+  <minPercent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</minPercent>
+  <maxAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</maxAge>
+  <note rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2027 dates not announced; last round closed 3 Apr 2026. Sources differ on CGPA (3.0 or 3.5) and age. Check Pakistan is on the country list.</note>
+  <link rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://biasiswa.mohe.gov.my</link>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Italy_DSU_Regional_(ER.GO_Bologna)">
+  <rdf:type rdf:resource="#PartiallyFunded"/>
+  <locatedIn rdf:resource="#Italy"/>
+  <minCGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</minCGPA>
+  <minPercent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</minPercent>
+  <maxAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</maxAge>
+  <note rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Based on family income and documents. 2027 date not checked.</note>
+  <link rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.er-go.it</link>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Deutschlandstipendium">
+  <rdf:type rdf:resource="#PartiallyFunded"/>
+  <locatedIn rdf:resource="#Germany"/>
+  <minCGPA rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</minCGPA>
+  <minPercent rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</minPercent>
+  <maxAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</maxAge>
+  <note rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EUR 300/month, merit based, each university sets its own date (not re-checked).</note>
+  <link rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.deutschlandstipendium.de</link>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>
