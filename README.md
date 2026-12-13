@@ -1,5 +1,5 @@
 streamlit link: 
-
+https://gradpath2-a8zvmfae8gvevncnkqlyiu.streamlit.app/
 # GradPath
 
 An ontology and rule-based guidance system for Master's study abroad.
