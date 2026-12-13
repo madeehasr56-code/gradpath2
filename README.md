@@ -87,7 +87,7 @@ The `University` individuals are specific Master's programmes.
 
 ## How Prolog is used
 
-Yes, eligibility is decided by SWI-Prolog. `app.py` turns the ontology data and student answers into facts, adds `rules.pl`, and runs SWI-Prolog.
+Eligibility is decided by SWI-Prolog. `app.py` turns the ontology data and student answers into facts, adds `rules.pl`, and runs SWI-Prolog.
 
 | Rule | Count | Checks |
 |---|---|---|
